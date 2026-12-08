@@ -234,7 +234,7 @@ enum AssistantModelCatalog {
             // activations or Assistant becomes unusable on 12 GB iPhones.
             approxRAMBytes: 5_500_000_000,
             tags: ["reason", "thinking", "code"],
-            contextWindowTokens: 32768,
+            contextWindowTokens: 102_400,
             downloadSizeBytes: 5_160_000_000,
             platformCompatibility: .highMemoryMobileAndMac,
             capabilities: [.best, .newRelease, .vision, .thinking, .multilingual],
@@ -247,7 +247,7 @@ enum AssistantModelCatalog {
             subtitle: "2-bit · 8.5 GB download · Mac only",
             approxRAMBytes: 9_200_000_000,
             tags: ["reason", "thinking", "code", "quality"],
-            contextWindowTokens: 32768,
+            contextWindowTokens: 102_400,
             downloadSizeBytes: 8_525_000_000,
             platformCompatibility: .macOnly,
             capabilities: [.best, .newRelease, .vision, .thinking, .multilingual],

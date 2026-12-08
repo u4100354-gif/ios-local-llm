@@ -201,13 +201,15 @@ struct ModelCapabilityProfile: Equatable, Sendable {
         // expose the base architecture in their local path. Its smaller and
         // ternary variants have not been reliable with parallel agent calls.
         if identity.contains("bonsai") {
-            let context = min(max(2_048, catalogContextLength), 32_768)
+            let is27B = identity.contains("27b")
+            let maxContext = is27B ? 102_400 : 32_768
+            let context = min(max(2_048, catalogContextLength), maxContext)
             return .init(
                 family: .bonsai,
                 modelContextLength: max(context, catalogContextLength),
                 configuredContextLength: context,
                 maximumKVCacheTokens: context,
-                maximumOutputTokens: 2_048,
+                maximumOutputTokens: is27B ? 8_192 : 2_048,
                 kvBits: 4,
                 prefillStepSize: 128,
                 toolParser: .qwen3Coder,
